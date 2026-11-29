@@ -2,10 +2,10 @@ import type { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Goldcomb Barbershop — Surrey, BC',
+    name: 'Goldcomb Barbershop \u2014 Surrey, BC',
     short_name: 'Goldcomb',
     description:
-      'Premium barbershop in Surrey, BC — precision fades, sharp beard lineups, hot towel shaves, and steam facials.',
+      'Premium barbershop in Surrey, BC \u2014 precision fades, sharp beard lineups, hot towel shaves, and steam facials.',
     start_url: '/',
     display: 'standalone',
     background_color: '#0B0A08',
