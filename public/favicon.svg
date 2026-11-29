@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="4" fill="#0B0A08"/>
+  <!-- Gold comb silhouette -->
+  <rect x="4" y="12" width="24" height="5" rx="1" fill="#C9A24B"/>
+  <rect x="7" y="17" width="2" height="8" rx="1" fill="#C9A24B"/>
+  <rect x="12" y="17" width="2" height="8" rx="1" fill="#C9A24B"/>
+  <rect x="17" y="17" width="2" height="8" rx="1" fill="#C9A24B"/>
+  <rect x="22" y="17" width="2" height="8" rx="1" fill="#C9A24B"/>
+  <!-- G letterform hint -->
+  <text x="16" y="11" font-family="Georgia, serif" font-size="9" fill="#C9A24B" text-anchor="middle" font-weight="400">G</text>
+</svg>
