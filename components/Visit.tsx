@@ -36,7 +36,7 @@ function ClockIcon() {
   )
 }
 
-function LazyMap() {
+function LazyMap({ hidden }: { hidden?: boolean }) {
   const [loaded, setLoaded] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 
@@ -68,6 +68,7 @@ function LazyMap() {
           referrerPolicy="no-referrer-when-downgrade"
           title="Goldcomb Barbershop location map \u2014 1881 152 St, Unit 123, Surrey, BC"
           aria-label="Google Map showing Goldcomb Barbershop at 1881 152 St, Unit 123, Surrey, BC"
+          style={hidden ? { visibility: 'hidden' } : undefined}
         />
       ) : (
         <div
@@ -176,19 +177,17 @@ export default function Visit() {
                 <ClockIcon />
                 <div style={{ width: '100%' }}>
                   <p className="eyebrow" style={{ marginBottom: '0.75rem', fontSize: '0.6875rem' }}>Hours</p>
-                  <table className="hours-list" aria-label="Weekly opening hours">
-                    <tbody>
-                      {WEEKLY_HOURS.map((h) => {
-                        const isToday = todayIdx === h.dayIndex
-                        return (
-                          <tr key={h.day} className={isToday ? 'today' : ''}>
-                            <td>{h.day}</td>
-                            <td>{h.hours}</td>
-                          </tr>
-                        )
-                      })}
-                    </tbody>
-                  </table>
+                  <dl className="hours-list" aria-label="Weekly opening hours">
+                    {WEEKLY_HOURS.map((h) => {
+                      const isToday = todayIdx === h.dayIndex
+                      return (
+                        <div key={h.day} className={`hours-row${isToday ? ' today' : ''}`}>
+                          <dt>{h.day}</dt>
+                          <dd>{h.hours}</dd>
+                        </div>
+                      )
+                    })}
+                  </dl>
                 </div>
               </div>
             </div>
@@ -218,7 +217,7 @@ export default function Visit() {
 
           {/* Right column: Map + Complimentary Parking QR */}
           <div className="reveal reveal-delay-2" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-            <LazyMap />
+            <LazyMap hidden={qrExpanded} />
 
             {/* Complimentary Guest Parking QR */}
             <div className="parking-card">

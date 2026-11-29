@@ -927,9 +927,8 @@ html[data-skip-preloader="true"] .hero-scroll-cue {
 .lightbox {
   position: fixed;
   inset: 0;
-  z-index: 10001;
+  z-index: 2147483647;
   background: rgba(7, 6, 5, 0.96);
-  backdrop-filter: blur(12px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1091,6 +1090,8 @@ html[data-skip-preloader="true"] .hero-scroll-cue {
 /* ─── MAP EMBED ──────────────────────────────────────────────── */
 .map-wrap {
   position: relative;
+  z-index: 1;
+  isolation: isolate;
   padding-bottom: 62%;
   min-height: 320px;
   height: 0;
