@@ -1152,7 +1152,7 @@ html[data-skip-preloader="true"] .hero-scroll-cue {
 }
 
 /* ─── FOOTER ──────────────────────────────────────────────────── */
-footer {
+footer.site-footer {
   position: relative;
   z-index: 2;
   background: var(--bg);
@@ -1160,7 +1160,10 @@ footer {
   padding: 4.5rem 1.5rem 6.5rem;
 }
 @media (min-width: 1024px) {
-  footer { padding: 4.5rem 3rem 2.5rem; }
+  footer.site-footer { padding: 4.5rem 3rem 2.5rem; }
+}
+@media (scripting: none) {
+  #preloader { display: none !important; }
 }
 .footer-link {
   color: var(--muted);

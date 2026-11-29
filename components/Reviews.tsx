@@ -284,7 +284,7 @@ export default function Reviews() {
                     </p>
                   </blockquote>
                 </div>
-                <footer
+                <div
                   style={{
                     color: 'var(--gold)',
                     fontSize: '0.75rem',
@@ -293,7 +293,7 @@ export default function Reviews() {
                   }}
                 >
                   — {review.name}
-                </footer>
+                </div>
               </article>
             ))}
 

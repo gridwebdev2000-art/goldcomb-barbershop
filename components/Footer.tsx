@@ -25,7 +25,7 @@ export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer role="contentinfo" aria-label="Site footer">
+    <footer className="site-footer" role="contentinfo" aria-label="Site footer">
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
         <div
           style={{

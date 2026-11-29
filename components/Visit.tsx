@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import Image from 'next/image'
 import { ADDRESS, BOOKING_URL, PHONE_DISPLAY, PHONE_HREF, WEEKLY_HOURS } from '@/lib/constants'
 
@@ -278,65 +279,68 @@ export default function Visit() {
         </div>
       </div>
 
-      {/* QR Code Lightbox Modal for easy scanning */}
-      {qrExpanded && (
-        <div
-          className="lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Complimentary Guest Parking QR Code"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setQrExpanded(false)
-          }}
-        >
-          <button
-            type="button"
-            className="lightbox-close"
-            onClick={() => setQrExpanded(false)}
-            aria-label="Close QR code modal"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
-          </button>
+      {/* QR Code Lightbox Modal for easy scanning (portaled to body to escape section stacking context) */}
+      {qrExpanded &&
+        typeof document !== 'undefined' &&
+        createPortal(
           <div
-            style={{
-              background: 'var(--card)',
-              border: '1px solid var(--line)',
-              borderRadius: 'var(--radius)',
-              padding: '2rem',
-              textAlign: 'center',
-              maxWidth: '340px',
-              width: '100%',
+            className="lightbox"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Complimentary Guest Parking QR Code"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setQrExpanded(false)
             }}
           >
-            <p className="eyebrow" style={{ marginBottom: '0.5rem' }}>Complimentary Parking</p>
-            <h3
+            <button
+              type="button"
+              className="lightbox-close"
+              onClick={() => setQrExpanded(false)}
+              aria-label="Close QR code modal"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+            <div
               style={{
-                fontFamily: 'var(--font-cormorant), Georgia, serif',
-                fontSize: '1.6rem',
-                color: 'var(--champagne)',
-                marginBottom: '1.25rem',
+                background: 'var(--card)',
+                border: '1px solid var(--line)',
+                borderRadius: 'var(--radius)',
+                padding: '2rem',
+                textAlign: 'center',
+                maxWidth: '340px',
+                width: '100%',
               }}
             >
-              Scan to Register
-            </h3>
-            <div style={{ background: '#FFFFFF', padding: '12px', borderRadius: '3px', display: 'inline-block', marginBottom: '1rem' }}>
-              <Image
-                src="/assets/parking-qr.jpg"
-                alt="Complimentary guest parking QR code for Goldcomb Barbershop"
-                width={240}
-                height={240}
-                style={{ display: 'block', width: '220px', height: 'auto' }}
-              />
+              <p className="eyebrow" style={{ marginBottom: '0.5rem' }}>Complimentary Parking</p>
+              <h3
+                style={{
+                  fontFamily: 'var(--font-cormorant), Georgia, serif',
+                  fontSize: '1.6rem',
+                  color: 'var(--champagne)',
+                  marginBottom: '1.25rem',
+                }}
+              >
+                Scan to Register
+              </h3>
+              <div style={{ background: '#FFFFFF', padding: '12px', borderRadius: '3px', display: 'inline-block', marginBottom: '1rem' }}>
+                <Image
+                  src="/assets/parking-qr.jpg"
+                  alt="Complimentary guest parking QR code for Goldcomb Barbershop"
+                  width={240}
+                  height={240}
+                  style={{ display: 'block', width: '220px', height: 'auto' }}
+                />
+              </div>
+              <p style={{ color: 'var(--muted)', fontSize: '0.8125rem' }}>
+                {ADDRESS.street}, {ADDRESS.city}, {ADDRESS.region}
+              </p>
             </div>
-            <p style={{ color: 'var(--muted)', fontSize: '0.8125rem' }}>
-              {ADDRESS.street}, {ADDRESS.city}, {ADDRESS.region}
-            </p>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </section>
   )
 }
